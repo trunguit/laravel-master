@@ -7,4 +7,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: In loi chao
-        run: echo "Toi vua chay CI"
+        run: run: |
+          echo "Gia lap test dat hang bi loi"
+          exit 1
