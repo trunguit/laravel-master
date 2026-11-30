@@ -7,4 +7,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: In loi chao
-        run: echo "Xin chao tu GitHub Actions"
+        run: echo "Toi vua chay CI"
