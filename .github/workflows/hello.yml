@@ -37,6 +37,13 @@ jobs:
 
       - name: Chay test Laravel
         run: php artisan test
+      - name: Kiem tra HTTP /up
+        run: |
+          php artisan serve --host=127.0.0.1 --port=8000 &
+          curl --fail --show-error --retry 5 --retry-connrefused \
+            --retry-delay 1 --max-time 5 \
+            --output /dev/null --write-out 'HTTP %{http_code}\n' \
+            http://127.0.0.1:8000/up
 
   deploy-staging:
     needs: tests
