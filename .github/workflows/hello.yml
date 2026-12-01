@@ -37,11 +37,11 @@ jobs:
 
       - name: Chay test Laravel
         run: php artisan test
+
   deploy-staging:
     needs: tests
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-
     steps:
       - name: Mo phong trien khai staging
         run: echo "Tests da qua. Bat dau trien khai staging."
